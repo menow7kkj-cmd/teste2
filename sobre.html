@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <script>
+      (function(){
+        var path = window.location.pathname;
+        var base = path.substring(0, path.lastIndexOf('/') + 1);
+        document.write('<base href="' + base + '">');
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre nós - Brow Jeans</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="nav-content">
+        <a href="index.html" class="logo"><img class="logo-img" src="images/logo2.png" alt="Brow Jeans" style="height: 100px; object-fit: contain"></a>
+        <ul class="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#home">Nossos Produtos</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+      <div class="nav-overlay" id="nav-overlay" onclick="closeNav()"></div>
+      <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+        <a href="index.html#home" onclick="closeNav()">Home</a>
+        <a href="index.html#home" onclick="closeNav()">Calças</a>
+        <a href="index.html#home" onclick="closeNav()">Bermudas</a>
+        <a href="sobre.html" onclick="closeNav()">Sobre nós</a>
+      </div>
+    </nav>
+
+    <main class="container about-page" style="padding: 40px 20px; max-width: 900px; margin: 0 auto;">
+      <section id="sobre-section" class="sobre">
+        <img src="images/logo2.png" alt="Brow Jeans" class="sobre-logo">
+        <h1>Nossa História</h1>
+
+        <p class="lead">
+          Brow Jeans nasceu em 2023 com a missão de unir estilo e qualidade. Desde o início, buscamos criar calças confortáveis, duráveis e alinhadas às tendências da moda jovem.
+        </p>
+
+        <div id="sobre-preview">
+          <p>
+            Atuamos com coleções regulares que valorizam acabamentos pensados para o uso diário e para quem busca atitude no visual.
+          </p>
+        </div>
+
+        <div id="sobre-full" class="sobre-full" aria-hidden="true" style="display:none;">
+          <p>
+            Ao longo de nossa trajetória, a Brow Jeans conquistou clientes por sua atenção aos detalhes: cortes modernos, tecidos selecionados e acabamentos que priorizam o caimento e a resistência. Nossas coleções são criadas pensando tanto na estética quanto no conforto.
+          </p>
+          <p>
+            Somos também os criadores do icônico modelo “Calça Jogador”, que se tornou um dos nossos maiores sucessos por combinar estilo e funcionalidade. Seguimos atentos às tendências, ouvindo nossos clientes e evoluindo sempre.
+          </p>
+        </div>
+
+        <button id="ler-mais" class="btn-leia-mais">Ler mais</button>
+
+        <a href="index.html" class="btn-voltar" style="display:inline-block;margin-top:20px;">Voltar ao Início</a>
+      </section>
+
+      <section class="testimonials about-testimonials" aria-label="Canal de Avaliações" style="margin-top:12px;">
+        <h2 style="margin-bottom:12px; color:var(--primary-color);">Avaliações</h2>
+        <div class="list" id="sobre-testimonials-list">
+          <div class="testimonial active" data-id="0">
+            <div class="avatar">MS</div>
+            <div class="content">
+              <div class="stars">★★★★★</div>
+              <div class="text">Comprei 5 unidades para minha loja e ainda garanti a minha, melhor do Brasil!</div>
+              <div class="name">— Marcel Silva</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-ticker" aria-live="polite" id="sobre-testimonial-ticker"></div>
+      </section>
+
+      <script>
+        (function(){
+          const testimonials = [
+            {name:'Marcel Silva', text:'Comprei 5 unidades para minha loja e ainda garanti a minha, melhor do Brasil!'},
+            {name:'Ana Beatriz', text:'Produto excelente — minhas clientes adoraram, recomendo!'},
+            {name:'Joaquim Souza', text:'Entrega rápida e qualidade incrível, volto a comprar.'},
+            {name:'Lucas Pereira', text:'Preço justo e ótimo acabamento, 100% satisfeito.'},
+            {name:'Fernanda Lima', text:'Comprei para revender e vendi tudo em uma semana!'},
+            {name:'Pedro Rocha', text:'Acabamento perfeito, tecido muito bom.'},
+            {name:'Carla Mota', text:'Atendimento impecável e entrega antes do prazo.'},
+            {name:'Rafael Costa', text:'Excelente custo-benefício, voltarei a comprar.'},
+            {name:'Beatriz Alves', text:'Minhas clientes pediram reposição imediatamente.'},
+            {name:'Gustavo Lima', text:'Material resistente, ótima durabilidade.'},
+            {name:'Patrícia Ramos', text:'Fiquei surpresa com a qualidade pelo preço.'},
+            {name:'Diego Silva', text:'Recomendo para quem quer revender com lucro.'},
+            {name:'Bruna Ferreira', text:'Corte perfeito e confortável.'},
+            {name:'André Nogueira', text:'Envio rápido e produtos bem embalados.'},
+            {name:'Lucas Almeida', text:'Satisfação total, nota 10.'},
+            {name:'Mariana Castro', text:'Produto superou expectativas.'},
+            {name:'Roberto Dias', text:'Ótima experiência de compra.'},
+            {name:'Vanessa Moraes', text:'Cores fiéis às fotos e tecido macio.'},
+            {name:'Fernando Sales', text:'Promoções frequentes e entrega eficiente.'},
+            {name:'Isabela Ribeiro', text:'Aprovado para estoque da loja!'}
+          ];
+
+          const list = document.getElementById('sobre-testimonials-list');
+          const ticker = document.getElementById('sobre-testimonial-ticker');
+          let idx = 0;
+
+          function initialsFor(name){ return name.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase(); }
+
+          function showTestimonial(obj) {
+            const el = list.querySelector('.testimonial');
+            if (!el) return;
+            el.querySelector('.avatar').textContent = initialsFor(obj.name);
+            el.querySelector('.name').textContent = '— ' + obj.name;
+            el.querySelector('.text').textContent = obj.text;
+          }
+
+          // init
+          showTestimonial(testimonials[0]);
+
+          // rotate main testimonial content continuously
+          setInterval(()=>{
+            const t = testimonials[idx++ % testimonials.length];
+            showTestimonial(t);
+
+            // push to ticker
+            const span = document.createElement('span');
+            span.className = 'ticker-name';
+            span.textContent = t.name;
+            ticker.appendChild(span);
+            void span.offsetWidth;
+            span.classList.add('show');
+            setTimeout(()=>{ span.classList.remove('show'); span.addEventListener('transitionend', ()=> span.remove(), {once:true}); }, 2600);
+
+          }, 2200);
+
+          // ensure testimonials are visible on enter (scroll into view below navbar)
+          document.addEventListener('DOMContentLoaded', ()=>{
+            setTimeout(()=>{
+              const section = document.querySelector('.about-testimonials');
+              if (!section) return;
+              const navbar = document.querySelector('.navbar');
+              const offset = navbar ? navbar.offsetHeight + 20 : 120;
+              const y = section.getBoundingClientRect().top + window.pageYOffset - offset;
+              window.scrollTo({ top: y, behavior: 'smooth' });
+            }, 300);
+          });
+
+        })();
+      </script>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function(){
+        const btn = document.getElementById('ler-mais');
+        const full = document.getElementById('sobre-full');
+        const section = document.getElementById('sobre-section');
+
+        if (btn && full) {
+          btn.addEventListener('click', function(){
+            const expanded = full.style.display === 'block';
+            if (!expanded) {
+              full.style.display = 'block';
+              btn.textContent = 'Ler menos';
+
+              // Garante que o conteúdo apareça corretamente abaixo da navbar
+              const navbar = document.querySelector('.navbar');
+              const offset = navbar ? navbar.offsetHeight + 20 : 120;
+              const y = section.getBoundingClientRect().top + window.pageYOffset - offset;
+              window.scrollTo({ top: y, behavior: 'smooth' });
+            } else {
+              full.style.display = 'none';
+              btn.textContent = 'Ler mais';
+            }
+          });
+        }
+      });
+    </script> 
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

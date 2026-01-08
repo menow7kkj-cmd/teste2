@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <script>
+      (function(){
+        var path = window.location.pathname;
+        var base = path.substring(0, path.lastIndexOf('/') + 1);
+        document.write('<base href="' + base + '">');
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produto - Brow Jeans</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-content">
+        <a href="index.html" class="logo"><img class="logo-img" src="images/logo2.png" alt="Brow Jeans" style="height: 100px; object-fit: contain"></a>
+        <ul class="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#home">Nossos Produtos</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+      <div class="nav-overlay" id="nav-overlay" onclick="closeNav()"></div>
+      <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+        <a href="index.html#home" onclick="closeNav()">Home</a>
+        <a href="index.html#home" onclick="closeNav()">Calças</a>
+        <a href="sobre.html" onclick="closeNav()">Sobre nós</a>
+      </div>
+    </nav>
+
+    <main class="container product-page">
+      <div class="product-image">
+        <div class="prod-image-wrapper">
+          <img id="prod-img" src="" alt="Produto">
+          <div id="discount-badge" class="discount-badge" style="display:none;" aria-hidden="true"></div>
+        </div>
+        <div class="thumbnails" id="thumbnails" aria-label="Miniaturas do produto"></div>
+      </div>
+
+      <div class="product-info">
+        <h1 id="prod-name">Produto</h1>
+        <div class="price-row">
+          <p class="preco-novo" id="prod-price">R$ 0,00</p>
+          <p class="preco-antigo" id="prod-old" style="display:none;"><del>R$ 0,00</del></p>
+          <span id="discount-percent" class="discount-percent" style="display:none; color:#d64545; font-weight:700; margin-left:8px;"></span>
+        </div>
+
+        <div class="descricao">
+          <p id="short-desc">Tecido respirável, corte anatômico e costura reforçada.</p>
+          <p id="long-desc" style="display:none;">Material de alta qualidade, disponível em várias cores. Instruções de lavagem: lavar à máquina em água fria e secar à sombra para maior durabilidade.</p>
+        </div>
+
+        <label for="size">Escolha o tamanho:</label>
+        <select id="size" aria-label="Escolha o tamanho">
+          <option value="">-- Selecionar --</option>
+        </select>
+        <div class="field-error" id="error-size" aria-live="polite"></div>
+
+        <label for="cep" style="margin-top:12px; display:block;">CEP:</label>
+        <input id="cep" type="text" placeholder="00000-000" pattern="[0-9]{5}-?[0-9]{3}" class="input-field small" />
+        <div class="field-error" id="error-cep" aria-live="polite"></div>
+
+        <label for="address" style="margin-top:12px; display:block;">Endereço:</label>
+        <textarea id="address" rows="3" placeholder="Rua, número, complemento..." class="input-field"></textarea>
+        <div class="field-error" id="error-address" aria-live="polite"></div>
+
+        <label for="fullname" style="margin-top:12px; display:block;">Nome Completo do Destinatário:</label>
+        <input id="fullname" type="text" placeholder="Nome completo" class="input-field" />
+        <div class="field-error" id="error-fullname" aria-live="polite"></div>
+
+        <label for="phone" style="margin-top:12px; display:block;">Telefone:</label>
+        <input id="phone" type="tel" placeholder="(11) 91234-5678" class="input-field small" />
+        <div class="field-error" id="error-phone" aria-live="polite"></div>
+
+        <div id="form-errors" class="form-errors" aria-live="polite"></div>
+
+        <button id="buy-btn" class="btn-leia-mais" style="display:block; margin-top: 16px;">Comprar Agora (Abrir em nova aba)</button> 
+      </div>
+    </main>
+
+    <div class="sticky-buy" id="sticky-buy" aria-hidden="true">
+      <div class="sticky-info">
+        <div id="sticky-price">R$ 0,00</div>
+        <div id="sticky-old" class="preco-antigo" style="display:none; margin-left:8px;"></div>
+      </div>
+      <button id="sticky-buy-btn" class="sticky-buy-btn">Comprar</button>
+    </div>
+
+    <script>
+      // Parse query params
+      function getQueryParams() {
+        const params = {};
+        location.search.replace('?','').split('&').forEach(pair => {
+          if (!pair) return;
+          const [k,v] = pair.split('=');
+          params[decodeURIComponent(k)] = decodeURIComponent((v||'').replace(/\+/g,' '));
+        });
+        return params;
+      }
+
+      document.addEventListener('DOMContentLoaded', function(){
+        const params = Object.fromEntries(new URLSearchParams(window.location.search));
+        const img = params.img || 'images/4x4.png';
+        const gallery = params.gallery ? params.gallery.split(',').map(decodeURIComponent) : [img];
+        const name = params.name || document.title;
+        const price = params.price || '';
+        const old = params.old || '';
+
+        const prodImg = document.getElementById('prod-img');
+        const thumbnails = document.getElementById('thumbnails');
+        const priceEl = document.getElementById('prod-price');
+        const oldEl = document.getElementById('prod-old');
+        const discountBadge = document.getElementById('discount-badge');
+        const discountPercent = document.getElementById('discount-percent');
+
+        document.getElementById('prod-name').textContent = name;
+        prodImg.src = img;
+
+        function formatBR(value){ return 'R$ ' + parseFloat(value).toFixed(2).replace('.', ','); }
+        if (price) priceEl.textContent = formatBR(price);
+        if (old) { oldEl.style.display = 'inline-block'; oldEl.innerHTML = '<del>' + formatBR(old) + '</del>'; }
+
+        if (old && price) {
+          const percent = Math.round((parseFloat(old) - parseFloat(price)) / parseFloat(old) * 100);
+          if (percent > 0) {
+            discountBadge.style.display = 'inline-block';
+            discountBadge.textContent = `-${percent}%`;
+            discountPercent.style.display = 'inline-block';
+            discountPercent.textContent = `(${percent}% off)`;
+          }
+        }
+
+        // Thumbnails / gallery
+        thumbnails.innerHTML = '';
+        gallery.forEach(src => {
+          const t = document.createElement('img');
+          t.src = src;
+          t.className = 'thumb';
+          t.alt = name;
+          t.addEventListener('click', () => { prodImg.src = src; });
+          thumbnails.appendChild(t);
+        });
+
+        // populate sizes
+        const sizeSelect = document.getElementById('size');
+        sizeSelect.innerHTML = '<option value="">-- Selecionar --</option>';
+        for (let s = 10; s <= 50; s++) {
+          const opt = document.createElement('option');
+          opt.value = s;
+          opt.textContent = s;
+          sizeSelect.appendChild(opt);
+        }
+
+        const cepInput = document.getElementById('cep');
+        const addressInput = document.getElementById('address');
+        const fullnameInput = document.getElementById('fullname');
+        const phoneInput = document.getElementById('phone');
+        const formErrors = document.getElementById('form-errors');
+
+        // pre-fill
+        try {
+          const saved = JSON.parse(localStorage.getItem('checkoutShipping') || '{}');
+          if (saved.cep) cepInput.value = saved.cep;
+          if (saved.address) addressInput.value = saved.address;
+          if (saved.fullname) fullnameInput.value = saved.fullname;
+          if (saved.phone) phoneInput.value = saved.phone;
+        } catch (e) {}
+
+        function setError(field, message) {
+          const el = document.getElementById('error-' + field);
+          if (el) {
+            el.textContent = message || '';
+            el.style.display = message ? 'block' : 'none';
+          }
+        }
+
+        function validCEP(cep){ return /^[0-9]{5}-?[0-9]{3}$/.test(cep); }
+        function validEmail(email){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+        function validPhone(phone){ const digits = (phone||'').replace(/\D/g, ''); return digits.length === 10 || digits.length === 11; }
+
+        [sizeSelect, cepInput, addressInput, fullnameInput, phoneInput].forEach(el => {
+          el.addEventListener('input', () => setError(el.id, ''));
+        });
+
+        // sticky buy
+        const sticky = document.getElementById('sticky-buy');
+        const stickyPrice = document.getElementById('sticky-price');
+        const stickyOld = document.getElementById('sticky-old');
+        function updateSticky() {
+          stickyPrice.textContent = price ? formatBR(price) : '';
+          if (old) { stickyOld.style.display = 'inline-block'; stickyOld.innerHTML = '<del>' + formatBR(old) + '</del>'; }
+          if (window.innerWidth <= 900) { sticky.style.display = 'flex'; sticky.setAttribute('aria-hidden', 'false'); } else { sticky.style.display = 'none'; sticky.setAttribute('aria-hidden', 'true'); }
+        }
+        window.addEventListener('resize', updateSticky);
+        updateSticky();
+
+        // buy handler
+        const urlParams = new URLSearchParams(window.location.search);
+        const CHECKOUT_URL_DEFAULT = 'https://lxpay.com.br/checkout/47ab6855-b40b-4278-be36-668ca868db9a?offer=52d25a4b-17e2-4e4e-83fc-ed3621c5dec6';
+        const CHECKOUT_URL = urlParams.get('checkout') ? decodeURIComponent(urlParams.get('checkout')) : CHECKOUT_URL_DEFAULT;
+        function doBuy() {
+          const size = sizeSelect.value.trim();
+          const cep = cepInput.value.trim();
+          const address = addressInput.value.trim();
+          const fullname = fullnameInput.value.trim();
+          const phone = phoneInput.value.trim();
+
+          let ok = true; formErrors.textContent = '';
+          if (!size) { setError('size', 'Selecione um tamanho'); ok = false; }
+          if (!cep || !validCEP(cep)) { setError('cep', 'CEP inválido'); ok = false; }
+          if (!address || address.length < 5) { setError('address', 'Endereço inválido'); ok = false; }
+          if (!fullname || fullname.length < 3) { setError('fullname', 'Nome completo inválido'); ok = false; }
+          if (!phone || !validPhone(phone)) { setError('phone', 'Telefone inválido'); ok = false; }
+
+          if (!ok) { formErrors.textContent = 'Por favor, corrija os erros acima.'; return; }
+
+          // guarda dados
+          localStorage.setItem('checkoutShipping', JSON.stringify({ cep, address, fullname, phone }));
+
+          // guarda no carrinho
+          const carrinho = JSON.parse(localStorage.getItem('carrinho') || '[]');
+          carrinho.push({ nome: name, preco: parseFloat(price) || 0, tamanho: size, cep, address, fullname, phone });
+          localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+          let base;
+          try { base = new URL('.', window.location.href).href; } catch (e) { base = window.location.href.replace(/\/[^\/]*$/, '/'); }
+          const logoUrl = new URL('images/logo2.png', base).href;
+
+          const parts = [
+            CHECKOUT_URL,
+            'product=' + encodeURIComponent(name),
+            'price=' + encodeURIComponent(price || ''),
+            'old=' + encodeURIComponent(old || ''),
+            'size=' + encodeURIComponent(size),
+            'cep=' + encodeURIComponent(cep),
+            'address=' + encodeURIComponent(address),
+            'fullname=' + encodeURIComponent(fullname),
+            'phone=' + encodeURIComponent(phone),
+            'img=' + encodeURIComponent(prodImg.src || ''),
+            'logo=' + encodeURIComponent(logoUrl)
+          ];
+
+          const url = parts.join('&');
+          window.open(url, '_blank');
+        }
+
+        document.getElementById('buy-btn').addEventListener('click', doBuy);
+        document.getElementById('sticky-buy-btn').addEventListener('click', doBuy);
+
+      });
+    </script>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

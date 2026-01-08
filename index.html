@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="pt-br"><head>
+    <script>
+      (function(){
+        var path = window.location.pathname;
+        var base = path.substring(0, path.lastIndexOf('/') + 1);
+        document.write('<base href="' + base + '">');
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brow Jeans - Loja de Calças</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="nav-content">
+        <a href="#" class="logo"><img class="logo-img" src="images/logo2.png" alt="FUTPREMIUM" style="height: 100px; object-fit: contain"></a>
+        <ul class="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#home">Nossos Produtos</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+      <div class="nav-overlay" id="nav-overlay" onclick="closeNav()"></div>
+      <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+        <a href="index.html#home" onclick="closeNav()">Home</a>
+        <a href="index.html#home" onclick="closeNav()">Calças</a>
+        <a href="index.html#home" onclick="closeNav()">Bermudas</a>
+        <a href="sobre.html" onclick="closeNav()">Sobre nós</a>
+      </div>
+    </nav>
+
+    <div class="banner-container">
+      <div class="banner active" style="background-image: url('https://via.placeholder.com/1920x500')">
+        <div class="banner-content">
+          <img class="img-banner" src="images/BANNER%2003.png" alt="">
+          <h2></h2>
+          <p></p>
+        </div>
+      </div>
+      <div class="banner" style="background-image: url('https://via.placeholder.com/1920x500')">
+        <div class="banner-content">
+          <img class="img-banner" src="images/BANNER%2001.png" alt="">
+          <h2></h2>
+          <p></p>
+          <button class="banner-btn">Ver Ofertas</button>
+        </div>
+      </div>
+      <div class="banner" style="background-image: url('https://via.placeholder.com/1920x500')">
+        <div class="banner-content">
+          <img class="img-banner" src="images/BANNER%2001.png" alt="">
+          <h2></h2>
+          <p></p>
+          <button class="banner-btn">Explorar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="vendas"><h2 class="pulsar">Mais Vendidos!</h2></div>
+    <div class="vendas"><h2 class="pulsar">Top Produtos:</h2></div>
+
+    <div class="produtos">
+      <div class="produto">
+        <a href="product.html?img=images/4x4.png&name=4%20Bermudas%20%2B%204%20Cal%C3%A7as%20SUA%20ESCOLHA&price=299.90&old=209.70&checkout=https%3A%2F%2Flxpay.com.br%2Fcheckout%2F47ab6855-b40b-4278-be36-668ca868db9a%3Foffer%3Dd84e3237-9cc7-4a95-a9bf-9476c2ff7542"><img src="images/4x4.png" alt="Calça Jeans"></a>
+        <h3>4 Bermudas + 4 Calças SUA ESCOLHA</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 299,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/4x4.png&name=4%20Bermudas%20%2B%204%20Cal%C3%A7as%20SUA%20ESCOLHA&price=299.90&old=209.70&checkout=https%3A%2F%2Flxpay.com.br%2Fcheckout%2F47ab6855-b40b-4278-be36-668ca868db9a%3Foffer%3Dd84e3237-9cc7-4a95-a9bf-9476c2ff7542">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <div class="produto">
+        <a href="product.html?img=images/3%20POR%202.png&name=Leve%203%2C%20Pague%202%20SUA%20ESCOLHA&price=138.60&old=209.70&checkout=https%3A%2F%2Flxpay.com.br%2Fcheckout%2F47ab6855-b40b-4278-be36-668ca868db9a%3Foffer%3Df9b47588-1ebb-40af-981e-6e87f4a0c41d"><img src="images/3%20POR%202.png" alt="Calça Jeans"></a>
+        <h3>Leve 3, Pague 2 SUA ESCOLHA</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 138,60</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/3%20POR%202.png&name=Leve%203%2C%20Pague%202%20SUA%20ESCOLHA&price=138.60&old=209.70&checkout=https%3A%2F%2Flxpay.com.br%2Fcheckout%2F47ab6855-b40b-4278-be36-668ca868db9a%3Foffer%3Df9b47588-1ebb-40af-981e-6e87f4a0c41d">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/3BERMUDAS.png&name=Leve%203%2C%20Pague%202%20SUA%20ESCOLHA&price=109.90&old=149.90&checkout=https%3A%2F%2Flxpay.com.br%2Fcheckout%2F47ab6855-b40b-4278-be36-668ca868db9a%3Foffer%3Dc2f53d1a-6f63-4a2f-866f-c961b03b7b02"><img src="images/3BERMUDAS.png" alt="Calça Jeans"></a>
+        <h3>Leve 3, Pague 2 SUA ESCOLHA</h3>
+        <p class="preco-antigo"><del>R$ 149,90</del></p>
+        <p class="preco-novo">R$ 109,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/3BERMUDAS.png&name=Leve%203%2C%20Pague%202%20SUA%20ESCOLHA&price=109.90&old=149.90&checkout=https%3A%2F%2Flxpay.com.br%2Fcheckout%2F47ab6855-b40b-4278-be36-668ca868db9a%3Foffer%3Dc2f53d1a-6f63-4a2f-866f-c961b03b7b02">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <div class="produto">
+        <a href="product.html?img=images/6.jpg&name=Cal%C3%A7a%20Jogador%2000&price=69.90&old=99.90"><img src="images/6.jpg" alt="Calça Jeans"></a>
+        <h3>Calça Jogador 00</h3>
+        <p class="preco-antigo"><del>R$ 99,90</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/6.jpg&name=Cal%C3%A7a%20Jogador%2000&price=69.90&old=99.90">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/7.jpg&name=Cal%C3%A7a%20Jogador%2001&price=69.90&old=99.90"><img src="images/7.jpg" alt="Calça Social"></a>
+        <h3>Calça Jogador 01</h3>
+        <p class="preco-antigo"><del>R$ 99,90</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/7.jpg&name=Cal%C3%A7a%20Jogador%2001&price=69.90&old=99.90">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/8.jpg&name=Cal%C3%A7a%20Jogador%2002&price=69.90&old=99.90"><img src="images/8.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 02</h3>
+        <p class="preco-antigo"><del>R$ 99,90</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/8.jpg&name=Cal%C3%A7a%20Jogador%2002&price=69.90&old=99.90">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/9.jpg&name=Cal%C3%A7a%20Jogador%2004&price=69.90&old=99.90"><img src="images/9.jpg" alt="Calça Skinny"></a>
+        <h3>Calça Jogador 04</h3>
+        <p class="preco-antigo"><del>R$ 99,90</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/9.jpg&name=Cal%C3%A7a%20Jogador%2004&price=69.90&old=99.90">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/10.jpg&name=Cal%C3%A7a%20Jogador%2005&price=69.90&old=99.90"><img src="images/10.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 05</h3>
+        <p class="preco-antigo"><del>R$ 99,90</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/10.jpg&name=Cal%C3%A7a%20Jogador%2005&price=69.90&old=99.90">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/11.jpg&name=Cal%C3%A7a%20Jogador%2006&price=69.90&old=99.90"><img src="images/11.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 06</h3>
+        <p class="preco-antigo"><del>R$ 99,90</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/11.jpg&name=Cal%C3%A7a%20Jogador%2006&price=69.90&old=99.90">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/12.jpg&name=Cal%C3%A7a%20Jogador%2007&price=69.90&old=209.70"><img src="images/12.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 07</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/12.jpg&name=Cal%C3%A7a%20Jogador%2007&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/13.jpg&name=Cal%C3%A7a%20Jogador%2008&price=69.90&old=209.70"><img src="images/13.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 08</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/13.jpg&name=Cal%C3%A7a%20Jogador%2008&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/14.jpg&name=Cal%C3%A7a%20Jogador%2009&price=69.90&old=209.70"><img src="images/14.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 09</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/14.jpg&name=Cal%C3%A7a%20Jogador%2009&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <div class="produto">
+        <a href="product.html?img=images/15.jpg&name=Cal%C3%A7a%20Jogador%2010&price=69.90&old=209.70"><img src="images/15.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 10</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/15.jpg&name=Cal%C3%A7a%20Jogador%2010&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/16.jpg&name=Cal%C3%A7a%20Jogador%2011&price=69.90&old=209.70"><img src="images/16.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 11</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/16.jpg&name=Cal%C3%A7a%20Jogador%2011&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/17.jpg&name=Cal%C3%A7a%20Jogador%2012&price=69.90&old=209.70"><img src="images/17.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 12</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/17.jpg&name=Cal%C3%A7a%20Jogador%2012&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/18.jpg&name=Cal%C3%A7a%20Jogador%2013&price=69.90&old=209.70"><img src="images/18.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 13</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/18.jpg&name=Cal%C3%A7a%20Jogador%2013&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/19.jpg&name=Cal%C3%A7a%20Jogador%2014&price=69.90&old=209.70"><img src="images/19.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 14</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/19.jpg&name=Cal%C3%A7a%20Jogador%2014&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/20.jpg&name=Cal%C3%A7a%20Jogador%2015&price=69.90&old=209.70"><img src="images/20.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 15</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/20.jpg&name=Cal%C3%A7a%20Jogador%2015&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/21.jpg&name=Cal%C3%A7a%20Jogador%2016&price=69.90&old=209.70"><img src="images/21.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 16</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/21.jpg&name=Cal%C3%A7a%20Jogador%2016&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/22.jpg&name=Cal%C3%A7a%20Jogador%2017&price=69.90&old=209.70"><img src="images/22.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 17</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/22.jpg&name=Cal%C3%A7a%20Jogador%2017&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="produto">
+        <a href="product.html?img=images/23.jpg&name=Cal%C3%A7a%20Jogador%2018&price=69.90&old=209.70"><img src="images/23.jpg" alt="Calça Cargo"></a>
+        <h3>Calça Jogador 18</h3>
+        <p class="preco-antigo"><del>R$ 209,70</del></p>
+        <p class="preco-novo">R$ 69,90</p>
+        <div style="display: flex; gap: 0px; flex-direction: column">
+          <a href="product.html?img=images/23.jpg&name=Cal%C3%A7a%20Jogador%2018&price=69.90&old=209.70">
+            <button>
+              Comprar Agora
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <div class="overlay" id="overlay"></div>
+    <div class="carrinho-modal" id="carrinho-modal">
+      <span class="fechar-carrinho" onclick="fecharCarrinho()">×</span>
+      <h2>Seu Carrinho</h2>
+      <div id="carrinho-itens"></div>
+      <div class="carrinho-total">
+        Total: R$ <span id="carrinho-total">0.00</span>
+      </div>
+      <button class="btn-finalizar" onclick="finalizarCompra()">
+        Finalizar Compra
+      </button>
+    </div>
+    <script src="js/app.js"></script>
+  
+
+</body></html>
